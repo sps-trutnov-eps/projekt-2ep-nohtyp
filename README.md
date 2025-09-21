@@ -1,3 +1,3 @@
 # Název projektu
 
-Popis projektu, návod k instalaci apod.
+Programovací jazyk jménem Nohtyp
