@@ -18,7 +18,12 @@ def command_let(args):
     print(f"{args}")
 
 def command_run(args):
-    pass
+    run_available_commands = [print]
+
+    for i in run_available_commands:
+        if args == run_available_commands[i]:
+            run_available_commands[i](args)
+
     # runs a function, function name is last argument
 
 def error(args):
@@ -27,7 +32,7 @@ def error(args):
 class CommandProcessor(Transformer):
     def command_line(self, items):
         command = str(items[0])
-        args = str(items[1]) if len(items) > 1 else ""
+        args = str(items[1]).strip().split() if len(items) > 1 else ""
         self.run_command(command, args)
 
     def run_command(self, command, args):
@@ -52,8 +57,9 @@ def process_text(text):
 text = """
 asd asd
 #let idk
+#run "ahoj" (print)
 #unknown should not crash
-#let
+#run "ahoj" (print)
 """
 
 process_text(text)
