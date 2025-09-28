@@ -17,6 +17,13 @@ grammar = r"""
 def command_let(args):
     print(f"{args}")
 
+def command_run(args):
+    pass
+    # runs a function, function name is last argument
+
+def error(args):
+    print(args)
+
 class CommandProcessor(Transformer):
     def command_line(self, items):
         command = str(items[0])
@@ -25,13 +32,14 @@ class CommandProcessor(Transformer):
 
     def run_command(self, command, args):
         actions = {
-            "let": command_let
+            "let": command_let,
+            "run": command_run
         }
-        func = actions.get(command, lambda arg: print(f"Unknown command '#{command}'"))
+        func = actions.get(command, lambda arg: error(f"Unknown command '#{command}'"))
         func(args)
 
     def text_line(self, _):
-        print("syntax error")
+        error("syntax error")
 
 parser = Lark(grammar, parser="lalr")
 

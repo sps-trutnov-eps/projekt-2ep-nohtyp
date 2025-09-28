@@ -13,7 +13,7 @@ base values;
 #let 5 (int) <- hodnota_2
 
 #hodnota_1 <--> hodnota_2 (if)
-#"ahoj" (print) $
+#run "ahoj" (print) $
 
 ----------------------------------------------
 
