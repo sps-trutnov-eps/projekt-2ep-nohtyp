@@ -14,15 +14,22 @@ grammar = r"""
     %ignore WS
 """
 
+global run_available_commands
+run_available_commands = [
+    print
+]
+
+global let_available_commands
+let_available_commands = [
+    int, str, bool
+]
+
 def command_let(args):
     print(f"{args}")
 
 def command_run(args):
-    run_available_commands = [print]
-
-    for i in run_available_commands:
-        if args == run_available_commands[i]:
-            run_available_commands[i](args)
+    for i in range(run_available_commands):
+        pass
 
     # runs a function, function name is last argument
 
@@ -63,4 +70,3 @@ asd asd
 """
 
 process_text(text)
-
