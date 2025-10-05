@@ -16,6 +16,9 @@ grammar = r"""
 
 global functions_c = ["
 
+#include <stdio.h>
+
+int main() {
 
 "]
 
