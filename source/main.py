@@ -14,6 +14,11 @@ grammar = r"""
     %ignore WS
 """
 
+global functions_c = ["
+
+
+"]
+
 global run_available_commands
 run_available_commands = [
     print
@@ -70,3 +75,4 @@ asd asd
 """
 
 process_text(text)
+
