@@ -25,12 +25,12 @@ int main() {
 
 global run_available_commands
 run_available_commands = [
-    print
+    "print"
 ]
 
 global let_available_commands
 let_available_commands = [
-    int, str, bool
+    "int", "str", "bool"
 ]
 
 def command_let(args):
@@ -38,7 +38,11 @@ def command_let(args):
 
 def command_run(args):
     for i in run_available_commands:
-        pass
+        if args[-1] == i:
+            args_2 = args
+            args_2.remove(args[-1])
+            functions_c[0] += "\n"
+            functions_c[0] += run_available_commands[i] + "(" + ",".join(args_2) + ");"
 
     # runs a function, function name is last argument
 
@@ -71,10 +75,7 @@ def process_text(text):
 
 # Test input
 text = """
-asd asd
-#let idk
 #run "ahoj" (print)
-#unknown should not crash
 #run "ahoj" (print)
 """
 
