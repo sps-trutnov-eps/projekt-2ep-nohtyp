@@ -14,13 +14,14 @@ grammar = r"""
     %ignore WS
 """
 
-global functions_c = ["
+global functions_c
+functions_c = ["""
 
 #include <stdio.h>
 
 int main() {
 
-"]
+"""]
 
 global run_available_commands
 run_available_commands = [
