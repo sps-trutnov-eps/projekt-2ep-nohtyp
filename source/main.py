@@ -33,8 +33,16 @@ let_available_commands = [
     "int", "str", "bool"
 ]
 
+def write_to_file(file_path, writing):
+    with open(file_path, "w") as file:
+        file.write(writing)
+
 def command_let(args):
-    print(f"{args}")
+    for command in let_available_commands:
+        if args[-1] == command:
+            args_2 = args
+            args_2.remove(args[-1])
+            functions_c[0] += "\n"
 
 def command_run(args):
     for i in run_available_commands:
@@ -76,7 +84,8 @@ def process_text(text):
 # Test input
 text = """
 #run "ahoj" (print)
-#run "ahoj" (print)
+#let 16 (int) <- cislo
+#run cislo (print)
 """
 
 process_text(text)
