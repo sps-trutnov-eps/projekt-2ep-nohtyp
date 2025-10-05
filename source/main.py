@@ -37,7 +37,7 @@ def command_let(args):
     print(f"{args}")
 
 def command_run(args):
-    for i in range(run_available_commands):
+    for i in run_available_commands:
         pass
 
     # runs a function, function name is last argument
