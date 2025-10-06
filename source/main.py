@@ -43,6 +43,7 @@ def command_let(args):
             args_2 = args
             args_2.remove(args[-1])
             functions_c[0] += "\n"
+            functions_c[0] += args_2[-3].replace("(", "").replace(")", "") + " " + args[-1] + args[-2] + args[-zbytek] + ";" #zbytek a -2 opravit
 
 def command_run(args):
     for i in run_available_commands:
