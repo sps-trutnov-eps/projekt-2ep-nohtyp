@@ -42,8 +42,13 @@ def command_let(args):
         if args[-1] == command:
             args_2 = args
             args_2.remove(args[-1])
-            functions_c[0] += "\n"
-            functions_c[0] += args_2[-3].replace("(", "").replace(")", "") + " " + args[-1] + args[-2] + args[-zbytek] + ";" #zbytek a -2 opravit
+            
+            args_3 = args_2
+            args_2.remove(args_2[-2], args[-1])
+
+            if args_2[-2] == "<-":
+                functions_c[0] += "\n"
+                functions_c[0] += args_2[-3].replace("(", "").replace(")", "") + " " + args_2[-1] + "=" + args_3 + ";" #možnej problém s args 3, 
 
 def command_run(args):
     for i in run_available_commands:
