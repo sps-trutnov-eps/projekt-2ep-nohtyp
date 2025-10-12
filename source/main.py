@@ -42,7 +42,7 @@ def command_let(args):
         if args[-1] == command:
             args_2 = args
             args_2.remove(args[-1])
-            
+
             args_3 = args_2
             args_2.remove(args_2[-2], args[-1])
 
@@ -89,6 +89,7 @@ def process_text(text):
 
 # Test input
 text = """
+jkuisdfhgk
 #run "ahoj" (print)
 #let 16 (int) <- cislo
 #run cislo (print)

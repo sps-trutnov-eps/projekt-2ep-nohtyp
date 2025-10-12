@@ -1,20 +1,11 @@
 from lark import Lark, Tree, Token
 
-def tree_to_list(tree: Tree):
-    tree = tree.children
-    for child in tree:
-        if type(child) == Tree:
-            tree_to_list(child)
 
-        elif type(child) == Token:
-            child = [
-                child.type,
-                child.value,
-                child.column,
-                child.line
-            ]
-
-    return tree
+def tree_to_list(tree):
+    if isinstance(tree, Tree):
+        return [tree.data] + [tree_to_list(child) for child in tree.children]
+    elif isinstance(tree, Token):
+        return [tree.type, tree.value, tree.column, tree.line]
 
 parser = Lark(
 '''
@@ -42,7 +33,10 @@ WORD: /[a-zA-Z_][a-zA-Z0-9_]*/
 ''')
 
 tree = parser.parse("-3 + x_s2 - 2 + (25 * 3 + 23)")
-print(tree_to_list(tree))
+
+tree_list = [line.strip() for line in tree.pretty().splitlines()]
+
+print(tree_list)
 
 '''
 
