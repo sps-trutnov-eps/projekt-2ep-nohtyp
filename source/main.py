@@ -15,9 +15,7 @@ grammar = r"""
 """
 
 global functions_c
-functions_c = ["""
-
-#include <stdio.h>
+functions_c = ["""#include <stdio.h>
 
 int main() {
 
@@ -43,6 +41,7 @@ def read_a_file(file_path):
         return read_file
 
 def command_let(args):
+    print(args)
     for command in let_available_commands:
         if args[-1] == command:
             args_2 = args
@@ -52,8 +51,8 @@ def command_let(args):
             args_2.remove(args_2[-2], args[-1])
 
             if args_2[-2] == "<-":
-                functions_c.append("\n")
-                functions_c.append(args_2[-3].replace("(", "").replace(")", "") + " " + args_2[-1] + "=" + args_3 + ";") #možnej problém s args 3,
+                functions_c[0] += "\n"
+                functions_c[0] += (args_2[-3].replace("(", "").replace(")", "") + " " + args_2[-1] + "=" + args_3 + ";") #možnej problém s args 3,
 
 def command_run(args):
     for i in run_available_commands:
@@ -99,5 +98,5 @@ process_text(text)
 
 #zapisovani do souboru
 for i in range(len(functions_c) - 1):
-    write_to_file("source/test.c", functions_c[i + 1])
-write_to_file("source/test.c", functions_c[0])
+    write_to_file("source/test.c", functions_c[i + 1] + "\n}")
+write_to_file("source/test.c", functions_c[0] + "\n}")
