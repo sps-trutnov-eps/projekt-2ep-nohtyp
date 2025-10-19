@@ -37,6 +37,11 @@ def write_to_file(file_path, writing):
     with open(file_path, "w") as file:
         file.write(writing)
 
+def read_a_file(file_path):
+    with open(file_path, "r") as file:
+        read_file = file.read()
+        return read_file
+
 def command_let(args):
     for command in let_available_commands:
         if args[-1] == command:
@@ -88,12 +93,11 @@ def process_text(text):
     processor.transform(tree)
 
 # Test input
-text = """
-jkuisdfhgk
-#run "ahoj" (print)
-#let 16 (int) <- cislo
-#run cislo (print)
-"""
+text = read_a_file("source/text.yp")
 
 process_text(text)
 
+#zapisovani do souboru
+for i in range(len(functions_c) - 1):
+    write_to_file("source/test.c", functions_c[i + 1])
+write_to_file("source/test.c", functions_c[0])

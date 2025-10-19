@@ -1,0 +1,3 @@
+#run "ahoj" (print)
+#let 16 (int) <- cislo
+#run cislo (print)
