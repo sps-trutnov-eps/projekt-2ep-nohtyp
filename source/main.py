@@ -41,7 +41,6 @@ def read_a_file(file_path):
         return read_file
 
 def command_let(args):
-    print(args)
     for command in let_available_commands:
         if args[-1] == command:
             args_2 = args
@@ -70,7 +69,7 @@ def error(args):
 class CommandProcessor(Transformer):
     def command_line(self, items):
         command = str(items[0])
-        args = str(items[1]).strip().split() if len(items) > 1 else ""
+        args = str(items[1].children[0]).strip().split() if len(items) > 1 else ""
         self.run_command(command, args)
 
     def run_command(self, command, args):
