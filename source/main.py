@@ -36,6 +36,9 @@ dif_available_commands = [
     "if", "for", "while"
 ]
 
+global braket_count
+braket_count = 0
+
 def write_to_file(file_path, writing):
     with open(file_path, "w") as file:
         file.write(writing)
@@ -64,6 +67,7 @@ def command_run(args):
     # runs a function, function name is last argument
 
 def command_dif(args):
+    global braket_count
     for command in dif_available_commands:
         if args[-2].strip("()") == "if" and command == args[-2].strip("()"): #if statement
             args_if = args
@@ -92,6 +96,7 @@ def command_dif(args):
 
             functions_c[0] += "\n"
             functions_c[0] += "if (" + args_if[0] + " " + znamenko + " " + args_if[2] + ") {"
+            braket_count += 1
 
 def error(args):
     print(args)
