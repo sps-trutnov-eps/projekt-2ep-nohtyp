@@ -31,8 +31,8 @@ let_available_commands = [
     "int", "str", "bool"
 ]
 
-global dif_available_command
-dif_available_command = [
+global dif_available_commands
+dif_available_commands = [
     "if", "for", "while"
 ]
 
@@ -64,10 +64,11 @@ def command_run(args):
     # runs a function, function name is last argument
 
 def command_dif(args):
-    for command in dif_available_command:
-        if args[-1] == "if" and command == "if": #if statement
+    for command in dif_available_commands:
+        if args[-2].strip("()") == "if" and command == args[-2].strip("()"): #if statement
             args_if = args
-            args_if.remove(args[-1], args[-2])
+            args_if.remove(args[-1])
+            args_if.remove(args[-1])
 
             #znamenko prevadec
             znamenko = ""
@@ -90,7 +91,7 @@ def command_dif(args):
                 znamenko = "!="
 
             functions_c[0] += "\n"
-            functions_c[0] += "if (" + args_if[0] + znamenko + args_if[2] + ":"
+            functions_c[0] += "if (" + args_if[0] + " " + znamenko + " " + args_if[2] + ") {"
 
 def error(args):
     print(args)
