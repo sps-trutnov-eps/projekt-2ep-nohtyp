@@ -1,3 +1,5 @@
 #run "ahoj" (print)
 #let 16 (int) <- cislo
 #run cislo (print)
+
+#dif cislo <--> 16 (if) :
