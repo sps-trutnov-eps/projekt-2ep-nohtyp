@@ -58,11 +58,12 @@ def command_let(args):
 
 def command_run(args):
     for command in run_available_commands:
-        if args[-1] == command:
+        if args[-1].strip("()") == command:
             args_2 = args
             args_2.remove(args[-1])
+
             functions_c[0] += "\n"
-            functions_c[0] += run_available_commands[command] + "(" + ",".join(args_2) + ");"
+            functions_c[0] += command + "(" + ",".join(args_2) + ");"
 
     # runs a function, function name is last argument
 
