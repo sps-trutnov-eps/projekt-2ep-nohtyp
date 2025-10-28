@@ -14,6 +14,7 @@ grammar = r"""
     %ignore WS
 """
 
+#globalni variables
 global functions_c
 functions_c = ["""#include <stdio.h>
 
@@ -39,16 +40,22 @@ dif_available_commands = [
 global braket_count
 braket_count = 0
 
-def write_to_file(file_path, writing):
+global logical_operators
+logical_operators = [
+    "and", "or"
+]
+
+#definované funkce
+def write_to_file(file_path, writing): #zapise do souboru
     with open(file_path, "w") as file:
         file.write(writing)
 
-def read_a_file(file_path):
+def read_a_file(file_path): #precte ze souboru
     with open(file_path, "r") as file:
         read_file = file.read()
         return read_file
 
-def command_let(args):
+def command_let(args): #pro definovani promennych
     for command in let_available_commands:
         if args[-3].strip("()") == command:
             if args[-2] == "<-":
@@ -56,7 +63,7 @@ def command_let(args):
                 functions_c[0] += "\n"
                 functions_c[0] += (args[-3].replace("(", "").replace(")", "") + " " + args[-1] + "=" + "".join(value) + ";") #možnej problém s args 3,
 
-def command_run(args):
+def command_run(args): #pro veci bez definovani promene
     for command in run_available_commands:
         if args[-1].strip("()") == command:
             args_2 = args
@@ -67,7 +74,7 @@ def command_run(args):
 
     # runs a function, function name is last argument
 
-def command_dif(args):
+def command_dif(args): #if
     global braket_count
     for command in dif_available_commands:
         if args[-2].strip("()") == "if" and command == args[-2].strip("()"): #if statement
@@ -94,6 +101,14 @@ def command_dif(args):
 
             elif args[1].strip("()") == "-><-":
                 znamenko = "!="
+
+            #logical operator prekladac
+            logickej_operator = ""
+            if args[1] == "and":
+                logickej_operator = "&&"
+            
+            elif args[1] == "or":
+                logickej_operator = "||"
 
             functions_c[0] += "\n"
             functions_c[0] += "if (" + args_if[0] + " " + znamenko + " " + args_if[2] + ") {"
