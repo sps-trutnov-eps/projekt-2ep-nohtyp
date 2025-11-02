@@ -71,38 +71,26 @@ def command_run(args): #pro veci bez definovani promene
 
 def command_dif(args): #if
     global braket_count
+
+    porovnani = {
+        "<-->": "==",
+        "-->>": "<",
+        "<<--": ">",
+        "<->>": "<=",
+        "<<->": ">=",
+        "-><-": "!=",
+        "and":  "&&",
+        "or":   "||"
+    }
+
+    znamenko = porovnani[args[1].strip("()")]
+
+    logickej_operator = porovnani[args[1]]
+
     if args[-2].strip("()") == "if": #if statement
         args_if = args
         args_if.remove(args[-1])
         args_if.remove(args[-1])
-
-            #znamenko prevadec
-        znamenko = ""
-        if args[1].strip("()") == "<-->":
-            znamenko = "=="
-
-        elif args[1].strip("()") == "-->>":
-            znamenko = "<"
-
-        elif args[1].strip("()") == "<<--":
-            znamenko = ">"
-
-        elif args[1].strip("()") == "<->>":
-            znamenko = "<="
-
-        elif args[1].strip("()") == "-->>":
-            znamenko = ">="
-
-        elif args[1].strip("()") == "-><-":
-            znamenko = "!="
-
-        #logical operator prekladac
-        logickej_operator = ""
-        if args[1] == "and":
-            logickej_operator = "&&"
-            
-        elif args[1] == "or":
-            logickej_operator = "||"
 
         functions_c[0] += "\n"
         functions_c[0] += "if (" + args_if[0] + " " + znamenko + " " + args_if[2] + ") {"
