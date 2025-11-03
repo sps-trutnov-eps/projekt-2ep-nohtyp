@@ -19,7 +19,6 @@ global functions_c
 functions_c = ["""#include <stdio.h>
 
 int main() {
-
 """]
 
 global run_available_commands
@@ -37,7 +36,7 @@ braket_count = 0
 
 global logical_operators
 logical_operators = [
-    "and", "or"
+    "AND", "OR"
 ]
 
 #definované funkce
@@ -79,22 +78,44 @@ def command_dif(args): #if
         "<->>": "<=",
         "<<->": ">=",
         "-><-": "!=",
-        "and":  "&&",
-        "or":   "||"
+        "AND":  "&&",
+        "OR":   "||"
     }
 
     znamenko = porovnani[args[1].strip("()")]
 
-    logickej_operator = porovnani[args[1]]
+    logical_operator = porovnani[args[1]]
+    logical_operatory = []
+    logical_operatory.append(logical_operator)
+
+    logical_blocks = []
 
     if args[-2].strip("()") == "if": #if statement
         args_if = args
         args_if.remove(args[-1])
         args_if.remove(args[-1])
 
+        while len(args_if) > 5:
+            logical_block = args_if[0] + " " + znamenko + " " + args_if[2]
+
+            args_if.remove[3]
+            args_if.remove[2]
+            args_if.remove[0]
+            logical_blocks.append(logical_block)
+
         functions_c[0] += "\n"
-        functions_c[0] += "if (" + args_if[0] + " " + znamenko + " " + args_if[2] + ") {"
-        braket_count += 1
+
+        functions_c[0] += "if ("
+        for i in range(len(logical_blocks)):
+
+            if i == 1:
+                functions_c[0] += logical_blocks[i]
+                braket_count += 1
+
+            elif i > 1:
+                functions_c[0] += logical_blocks[i] + (logical_operatory[0] if len(logical_operatory) > 0 else 0)
+
+        functions_c += ") {"
 
 def error(args):
     print(args)
