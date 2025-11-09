@@ -50,15 +50,31 @@ def read_a_file(file_path): #precte ze souboru
         read_file = file.read()
         return read_file
 
+def check_brakets(args):
+    global braket_count
+
+    if all(args[-1][0] == c == "&" for c in args[-1]) and braket_count != len(args[-1]):
+        for i in range(braket_count - len(args[-1])):
+            write_to_file("    \n}")
+            braket_count -= 1
+
+        return args[:-1]
+
+    return args
+
 def command_let(args): #pro definovani promennych
+    args = check_brakets(args)
+
     for command in let_available_commands:
         if args[-3].strip("()") == command:
             if args[-2] == "<-":
                 value = args[:-3]
                 functions_c[0] += "\n"
-                functions_c[0] += (args[-3].replace("(", "").replace(")", "") + " " + args[-1] + "=" + "".join(value) + ";") #možnej problém s args 3,
+                functions_c[0] += (args[-3].replace("(", "").replace(")", "") + " " + args[-1] + "=" + "".join(value) + ";")
 
 def command_run(args): #pro veci bez definovani promene
+    args = check_brakets(args)
+
     for command in run_available_commands:
         if args[-1].strip("()") == command:
             args_2 = args
@@ -71,6 +87,8 @@ def command_run(args): #pro veci bez definovani promene
 
 def command_dif(args): #if
     global braket_count
+
+    args = check_brakets(args)
 
     porovnani = {
         "<-->": "==",
@@ -124,12 +142,10 @@ def process_text(text):
     processor = CommandProcessor()
     processor.transform(tree)
 
-# Test input
 text = read_a_file("source/text.yp")
 
 process_text(text)
 
-#zapisovani do souboru
 for i in range(len(functions_c) - 1):
     write_to_file("source/test.c", functions_c[i + 1] + "\n}")
 write_to_file("source/test.c", functions_c[0] + "\n}")

@@ -7,4 +7,5 @@ print("ahoj");
 int cislo=16;
 print(cislo);
 if (cislo == 16) {
+print("konec,if");
 }
