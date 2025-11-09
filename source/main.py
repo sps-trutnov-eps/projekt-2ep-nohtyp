@@ -53,12 +53,21 @@ def read_a_file(file_path): #precte ze souboru
 def check_brakets(args):
     global braket_count
 
-    if all(args[-1][0] == c == "&" for c in args[-1]) and braket_count != len(args[-1]):
-        for i in range(braket_count - len(args[-1])):
-            write_to_file("    \n}")
-            braket_count -= 1
+    loop_count = 0
 
+    if all(args[-1][0] == c == "&" for c in args[-1]) and braket_count != len(args[-1]):
+        loop_count = braket_count - len(args[-1])
+
+    if all(args[-1][0] == c == "&" for c in args[-1]) and braket_count == len(args[-1]):
         return args[:-1]
+
+    elif (not all(args[-1][0] == c for c in args[-1]) and braket_count > 0):
+        loop_count = braket_count
+
+    if loop_count > 0:
+        for i in range(loop_count):
+            functions_c[0] += "\n}"
+            braket_count -= 1
 
     return args
 
@@ -85,7 +94,7 @@ def command_run(args): #pro veci bez definovani promene
 
     # runs a function, function name is last argument
 
-def command_dif(args): #if
+def command_dif(args):
     global braket_count
 
     args = check_brakets(args)
@@ -105,7 +114,7 @@ def command_dif(args): #if
 
     logickej_operator = porovnani[args[1]]
 
-    if args[-2].strip("()") == "if": #if statement
+    if args[-2].strip("()") == "if":
         args_if = args
         args_if.remove(args[-1])
         args_if.remove(args[-1])
