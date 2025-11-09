@@ -3,6 +3,6 @@
 #run cislo (print)
 
 #dif cislo <--> 16 (if) :
-#run "smrdis" (print) &
+#run "smrdis" (print) $
 #run "konec if" (print)
 #let "Pepa" (str) <- muj_str

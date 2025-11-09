@@ -55,10 +55,10 @@ def check_brakets(args):
 
     loop_count = 0
 
-    if all(args[-1][0] == c == "&" for c in args[-1]) and braket_count != len(args[-1]):
+    if all(args[-1][0] == c == "$" for c in args[-1]) and braket_count != len(args[-1]):
         loop_count = braket_count - len(args[-1])
 
-    if all(args[-1][0] == c == "&" for c in args[-1]) and braket_count == len(args[-1]):
+    if all(args[-1][0] == c == "$" for c in args[-1]) and braket_count == len(args[-1]):
         return args[:-1]
 
     elif (not all(args[-1][0] == c for c in args[-1]) and braket_count > 0):
