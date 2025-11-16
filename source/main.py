@@ -110,9 +110,10 @@ def command_dif(args):
         "OR":   "||"
     }
 
-    znamenko = porovnani[args[1].strip("()")]
+    if args[-2].strip("()") != "for":
+        znamenko = porovnani[args[1].strip("()")]
 
-    logickej_operator = porovnani[args[1]]
+        logickej_operator = porovnani[args[1]]
 
     if args[-2].strip("()") == "if":
         args_if = args[:-1]
@@ -130,6 +131,22 @@ def command_dif(args):
             args_if.remove(args_if[2])
         
         braket_count += 1
+
+    elif args[-2].strip("()") == "for":
+        functions_c[0] += "\n"
+        functions_c[0] += "for "
+
+        c_args = ""
+
+        functions_c[0] += "("
+
+        for arg in args[:-2]:
+            if arg in porovnani:
+                arg = porovnani[arg]
+
+            functions_c[0] += arg
+
+        functions_c[0] += "{\n"
 
 def error(args):
     print(args)
