@@ -19,7 +19,6 @@ global functions_c
 functions_c = ["""#include <stdio.h>
 
 int main() {
-
 """]
 
 global run_available_commands
@@ -165,7 +164,7 @@ def command_dif(args):
 
             functions_c[0] += arg
 
-        functions_c[0] += "{\n"
+        functions_c[0] += " {\n"
 
 def error(args):
     print(args)
