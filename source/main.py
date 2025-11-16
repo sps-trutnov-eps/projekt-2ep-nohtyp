@@ -115,18 +115,16 @@ def command_dif(args):
     logickej_operator = porovnani[args[1]]
 
     if args[-2].strip("()") == "if":
-        args_if = args
-        args_if.remove(args[-1])
-        args_if.remove(args[-1])
+        args_if = args[:-1]
 
         functions_c[0] += "\n"
         functions_c[0] += "if "
 
         if len(args_if) <= 2:
             functions_c[0] += "(" + args_if[0] + " " + znamenko + " " + args_if[2] + ") {"
-        
+
         elif len(args_if) > 2:
-            functions_c[0] += "if ((" + args_if[0] + " " + znamenko + " " + args_if[2] + ") " + logickej_operator
+            functions_c[0] += "((" + args_if[0] + " " + znamenko + " " + args_if[2] + ") {" + logickej_operator
 
             args_if.remove(args_if[0])
             args_if.remove(args_if[2])
