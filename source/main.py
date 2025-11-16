@@ -111,24 +111,43 @@ def command_dif(args):
     }
 
     if args[-2].strip("()") != "for":
-        znamenko = porovnani[args[1].strip("()")]
 
-        logickej_operator = porovnani[args[1]]
+        znamenko = porovnani[args[1].strip("()")]
+        logickej_operator = ""
+
+        if len(args) > 5:
+            logickej_operator = porovnani[args[3]]
 
     if args[-2].strip("()") == "if":
         args_if = args[:-1]
+        args_if.remove(args_if[-1])
+        multi_if = False
 
         functions_c[0] += "\n"
         functions_c[0] += "if "
 
-        if len(args_if) <= 2:
-            functions_c[0] += "(" + args_if[0] + " " + znamenko + " " + args_if[2] + ") {"
+        print(args_if)
 
-        elif len(args_if) > 2:
-            functions_c[0] += "((" + args_if[0] + " " + znamenko + " " + args_if[2] + ") {" + logickej_operator
+        while len(args_if) > 0:
+            if len(args_if) <= 3:
+                if multi_if == False:
+                    functions_c[0] += "(" + args_if[0] + " " + znamenko + " " + args_if[2] + ") {"
+                    args_if = []
 
-            args_if.remove(args_if[0])
-            args_if.remove(args_if[2])
+                elif multi_if:
+                    functions_c[0] += "(" + args_if[0] + " " + znamenko + " " + args_if[2] + ")) {"
+                    args_if = []
+                    multi_if = False
+
+            elif len(args_if) >= 4:
+                functions_c[0] += "((" + args_if[0] + " " + znamenko + " " + args_if[2] + ") " + logickej_operator + " "
+
+                args_if.remove(args_if[0]) #1.arg
+                args_if.remove(args_if[0]) #znamenko
+                args_if.remove(args_if[0]) #2.arg
+                args_if.remove(args_if[0]) #logickej operator
+
+                multi_if = True
         
         braket_count += 1
 
