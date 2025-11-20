@@ -156,15 +156,13 @@ def command_dif(args):
 
         c_args = ""
 
-        functions_c[0] += "("
-
         for arg in args[:-2]:
             if arg in porovnani:
                 arg = porovnani[arg]
 
             functions_c[0] += arg
 
-        functions_c[0] += " {\n"
+        functions_c[0] += " {"
 
 def error(args):
     print(args)
