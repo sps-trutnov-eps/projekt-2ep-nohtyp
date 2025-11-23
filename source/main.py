@@ -13,8 +13,7 @@ grammar = r"""
     %import common.WS
     %ignore WS
 """
-
-#globalni variables
+# global variables
 global functions_c
 functions_c = ["""#include <stdio.h>
 
@@ -39,12 +38,12 @@ logical_operators = [
     "and", "or"
 ]
 
-#definované funkce
-def write_to_file(file_path, writing): #zapise do souboru
+#define function
+def write_to_file(file_path, writing):
     with open(file_path, "w") as file:
         file.write(writing)
 
-def read_a_file(file_path): #precte ze souboru
+def read_a_file(file_path):
     with open(file_path, "r") as file:
         read_file = file.read()
         return read_file
@@ -70,7 +69,7 @@ def check_brakets(args):
 
     return args
 
-def command_let(args): #pro definovani promennych
+def command_let(args): # define variable
     args = check_brakets(args)
 
     for command in let_available_commands:
@@ -80,7 +79,7 @@ def command_let(args): #pro definovani promennych
                 functions_c[0] += "\n"
                 functions_c[0] += (args[-3].replace("(", "").replace(")", "") + " " + args[-1] + "=" + "".join(value) + ";")
 
-def command_run(args): #pro veci bez definovani promene
+def command_run(args): # run functions
     args = check_brakets(args)
 
     for command in run_available_commands:
@@ -141,10 +140,10 @@ def command_dif(args):
             elif len(args_if) >= 4:
                 functions_c[0] += "((" + args_if[0] + " " + znamenko + " " + args_if[2] + ") " + logickej_operator + " "
 
-                args_if.remove(args_if[0]) #1.arg
-                args_if.remove(args_if[0]) #znamenko
-                args_if.remove(args_if[0]) #2.arg
-                args_if.remove(args_if[0]) #logickej operator
+                args_if.remove(args_if[0]) # 1st arg
+                args_if.remove(args_if[0]) # symbol
+                args_if.remove(args_if[0]) # 2nd arg
+                args_if.remove(args_if[0]) # logic operator
 
                 multi_if = True
         
