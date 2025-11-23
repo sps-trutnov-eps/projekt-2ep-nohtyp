@@ -13,4 +13,7 @@
 
 #dif (i = 0; i -->> 2; i++) (for) :
 #run "Heheheha" (print) $
+
+#let "Jak se jmenujes? " (str) <- input
+
 #run (exit)

@@ -13,6 +13,7 @@ grammar = r"""
     %import common.WS
     %ignore WS
 """
+
 # global variables
 global functions_c
 functions_c = ["""#include <stdio.h>
@@ -27,7 +28,7 @@ run_available_commands = [
 
 global let_available_commands
 let_available_commands = [
-    "int", "str", "bool"
+    "int", "str", "bool", "input"
 ]
 
 global braket_count
@@ -72,12 +73,26 @@ def check_brakets(args):
 def command_let(args): # define variable
     args = check_brakets(args)
 
+	input_types = {
+		"str": %s,
+		"int": %d
+	}
+
     for command in let_available_commands:
-        if args[-3].strip("()") == command:
+        if args[-3].strip("()") == command and command != "input":
             if args[-2] == "<-":
                 value = args[:-3]
                 functions_c[0] += "\n"
                 functions_c[0] += (args[-3].replace("(", "").replace(")", "") + " " + args[-1] + "=" + "".join(value) + ";")
+
+		elif command == "input":
+			if args[-2] == "<-":
+				input_type = input_types[args[-3].strip("()")]
+                value = args[:-3]
+
+                functions_c[0] += "\n"
+				functions_c[0] += "printf(value)"
+				functions_c[0] += "scanf(" + input_type + args[-1].strip("()") + ");"
 
 def command_run(args): # run functions
     args = check_brakets(args)
