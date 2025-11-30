@@ -16,6 +16,6 @@
 
 #dif (cislo <<-- 14) (while) :
 
-#let "Jak se jmenujes? " (str) <- input
+#run "Jak se jmenujes? " (input);
 
 #run (exit)

@@ -39,12 +39,12 @@ int main() {
 
 global run_available_commands
 run_available_commands = [
-    "print"
+    "print", "input"
 ]
 
 global let_available_commands
 let_available_commands = [
-    "int", "str", "bool", "input"
+    "int", "str", "bool"
 ]
 
 global braket_count
@@ -107,8 +107,8 @@ def command_let(args): # define variable
                 value = args[:-3]
 
                 functions_c[0] += "\n"
-                functions_c[0] += "printf(value)"
-                functions_c[0] += "scanf(" + input_type + args[-1].strip("()") + ");"
+                functions_c[0] += "printf(value);\n"
+                functions_c[0] += "scanf(" + input_type + args[-1].strip("()") + ");\n"
 
 def command_run(args): # run functions
     args = check_brakets(args)

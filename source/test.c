@@ -20,21 +20,16 @@ int main() {
 
 print("ahoj");
 int cislo=16;
-printf(value)scanf(%dcislo);
 print(cislo);
 if (cislo == 16) {
 print("smrdis");
 }
+}
 print("konec,if");
 str muj_str="Pepa";
-printf(value)scanf(%smuj_str);
 if ((muj_str <= "Pepa") && (cislo <= 17)) {
-print("babicka");
 for (int i = 0; i < 2; i++)  {
-print("Heheheha");
 while ((cislo > 14)) {
 }
 }
-str input="Jaksejmenujes?";
-printf(value)scanf(%sinput);
 }
