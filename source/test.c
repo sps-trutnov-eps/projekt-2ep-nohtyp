@@ -32,6 +32,8 @@ if ((muj_str <= "Pepa") && (cislo <= 17)) {
 print("babicka");
 for (int i = 0; i < 2; i++)  {
 print("Heheheha");
+while ((cislo > 14)) {
+}
 }
 str input="Jaksejmenujes?";
 printf(value)scanf(%sinput);

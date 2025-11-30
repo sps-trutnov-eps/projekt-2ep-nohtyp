@@ -14,6 +14,8 @@
 #dif (int i = 0; i -->> 2; i++) (for) :
 #run "Heheheha" (print) $
 
+#dif (cislo <<-- 14) (while) :
+
 #let "Jak se jmenujes? " (str) <- input
 
 #run (exit)

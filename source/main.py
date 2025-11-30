@@ -180,6 +180,39 @@ def command_dif(args):
         
         braket_count += 1
 
+    if args[-2].strip("()") == "while":
+        args_if = args[:-1]
+        args_if.remove(args_if[-1])
+        multi_if = False
+
+        functions_c[0] += "\n"
+        functions_c[0] += "while "
+
+        print(args_if)
+
+        while len(args_if) > 0:
+            if len(args_if) <= 3:
+                if multi_if == False:
+                    functions_c[0] += "(" + args_if[0] + " " + symbol + " " + args_if[2] + ") {"
+                    args_if = []
+
+                elif multi_if:
+                    functions_c[0] += "(" + args_if[0] + " " + symbol + " " + args_if[2] + ")) {"
+                    args_if = []
+                    multi_if = False
+
+            elif len(args_if) >= 4:
+                functions_c[0] += "((" + args_if[0] + " " + symbol + " " + args_if[2] + ") " + logic_operator + " "
+
+                args_if.remove(args_if[0]) # 1st arg
+                args_if.remove(args_if[0]) # symbol
+                args_if.remove(args_if[0]) # 2nd arg
+                args_if.remove(args_if[0]) # logic operator
+
+                multi_if = True
+        
+        braket_count += 1
+
     elif args[-2].strip("()") == "for":
         functions_c[0] += "\n"
         functions_c[0] += "for "
