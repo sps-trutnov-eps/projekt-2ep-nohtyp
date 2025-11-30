@@ -22,3 +22,9 @@ $ = tab
 # = zacatek radku
 ; = poznamka (vzdy na konci)
 argument (x) = x je funkce
+
+Požadavky:
+
+Na windows pc je potřeba mingw-w64, který se dá stáhnout na https://winlibs.com/
+
+Na linux pc je potřeba gcc

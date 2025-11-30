@@ -1,5 +1,7 @@
 from lark import Lark, Transformer
 import os
+import sys
+import subprocess
 
 grammar = r"""
     start: (command_line | text_line)+
@@ -156,8 +158,6 @@ def command_dif(args):
         functions_c[0] += "\n"
         functions_c[0] += "if "
 
-        print(args_if)
-
         while len(args_if) > 0:
             if len(args_if) <= 3:
                 if multi_if == False:
@@ -188,8 +188,6 @@ def command_dif(args):
 
         functions_c[0] += "\n"
         functions_c[0] += "while "
-
-        print(args_if)
 
         while len(args_if) > 0:
             if len(args_if) <= 3:
@@ -228,8 +226,43 @@ def command_dif(args):
 
         functions_c[0] += " {"
 
-def compile_and_run(file_path):
-    
+def compile_and_run(c_file_path, output_name):
+    folder_with_c = os.path.dirname(os.path.abspath(c_file_path))
+    file_name = os.path.basename(c_file_path)
+
+    exe_path = os.path.join(folder_with_c, output_name)
+
+    #compile
+    compile_cmd = ["gcc", file_name, "-o", output_name]
+
+    compile_result = subprocess.run(compile_cmd, capture_output=True, text=True, cwd=folder_with_c)
+
+    print("GCC return code:", compile_result.returncode)
+    print("GCC stdout:", compile_result.stdout)
+    print("GCC stderr:", compile_result.stderr)
+
+    if compile_result.returncode != 0:
+        return {
+            "compile_success": False,
+            "compile_stdout": compile_result.stdout,
+            "compile_stderr": compile_result.stderr
+        }
+
+    #run
+    run_result = subprocess.run(
+        [exe_path],
+        capture_output=True,
+        text=True
+    )
+
+    return {
+        "compile_success": True,
+        "compile_stdout": compile_result.stdout,
+        "compile_stderr": compile_result.stderr,
+        "run_returncode": run_result.returncode,
+        "run_stdout": run_result.stdout,
+        "run_stderr": run_result.stderr
+    }
 
 def error(args):
     print(args)
@@ -264,7 +297,7 @@ text = read_a_file("source/text.yp")
 process_text(text)
 
 for i in range(len(functions_c) - 1):
-    write_to_file("source/test.c", functions_c[i + 1] + "\n}")
-write_to_file("source/output.c", functions_c[0] + "\n}")
+    write_to_file("source/text.c", functions_c[i + 1] + "\n}")
+write_to_file("source/text.c", functions_c[0] + "\n}\n}")
 
-compile_and_run("source/output.c")
+compile_and_run("source/text.c", "test")
