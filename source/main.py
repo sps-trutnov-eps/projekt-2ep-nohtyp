@@ -18,6 +18,22 @@ grammar = r"""
 global functions_c
 functions_c = ["""#include <stdio.h>
 
+#define str char*
+
+#define true 1
+#define false 0
+
+#define True 1
+#define False 0
+
+#define print(x) _Generic((x), \\
+    int: print_int, \\
+    char*: print_str \\
+)(x)
+
+void print_int(int x) { printf("%d", x); }
+void print_str(char *x) { printf("%s", x); }
+
 int main() {
 """]
 
@@ -73,9 +89,9 @@ def check_brakets(args):
 def command_let(args): # define variable
     args = check_brakets(args)
 
-	input_types = {
-		"str": %s,
-		"int": %d
+    input_types = {
+		"str": "%s",
+		"int": "%d"
 	}
 
     for command in let_available_commands:
@@ -85,14 +101,14 @@ def command_let(args): # define variable
                 functions_c[0] += "\n"
                 functions_c[0] += (args[-3].replace("(", "").replace(")", "") + " " + args[-1] + "=" + "".join(value) + ";")
 
-		elif command == "input":
-			if args[-2] == "<-":
-				input_type = input_types[args[-3].strip("()")]
+        elif command == "input":
+            if args[-2] == "<-":
+                input_type = input_types[args[-3].strip("()")]
                 value = args[:-3]
 
                 functions_c[0] += "\n"
-				functions_c[0] += "printf(value)"
-				functions_c[0] += "scanf(" + input_type + args[-1].strip("()") + ");"
+                functions_c[0] += "printf(value)"
+                functions_c[0] += "scanf(" + input_type + args[-1].strip("()") + ");"
 
 def command_run(args): # run functions
     args = check_brakets(args)
@@ -174,7 +190,7 @@ def command_dif(args):
             if arg in compare:
                 arg = compare[arg]
 
-            functions_c[0] += arg
+            functions_c[0] += arg + ' '
 
         functions_c[0] += " {"
 

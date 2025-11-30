@@ -11,7 +11,7 @@
 #dif muj_str <->> "Pepa" AND cislo <<-> 17 (if) :
 #run "babicka" (print) $
 
-#dif (i = 0; i -->> 2; i++) (for) :
+#dif (int i = 0; i -->> 2; i++) (for) :
 #run "Heheheha" (print) $
 
 #let "Jak se jmenujes? " (str) <- input
