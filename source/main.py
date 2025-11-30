@@ -1,4 +1,5 @@
 from lark import Lark, Transformer
+import os
 
 grammar = r"""
     start: (command_line | text_line)+
@@ -183,7 +184,7 @@ def command_dif(args):
     if args[-2].strip("()") == "while":
         args_if = args[:-1]
         args_if.remove(args_if[-1])
-        multi_if = False
+        multi_while = False
 
         functions_c[0] += "\n"
         functions_c[0] += "while "
@@ -192,14 +193,14 @@ def command_dif(args):
 
         while len(args_if) > 0:
             if len(args_if) <= 3:
-                if multi_if == False:
+                if multi_while == False:
                     functions_c[0] += "(" + args_if[0] + " " + symbol + " " + args_if[2] + ") {"
                     args_if = []
 
-                elif multi_if:
+                elif multi_while:
                     functions_c[0] += "(" + args_if[0] + " " + symbol + " " + args_if[2] + ")) {"
                     args_if = []
-                    multi_if = False
+                    multi_while = False
 
             elif len(args_if) >= 4:
                 functions_c[0] += "((" + args_if[0] + " " + symbol + " " + args_if[2] + ") " + logic_operator + " "
@@ -209,7 +210,7 @@ def command_dif(args):
                 args_if.remove(args_if[0]) # 2nd arg
                 args_if.remove(args_if[0]) # logic operator
 
-                multi_if = True
+                multi_while = True
         
         braket_count += 1
 
@@ -226,6 +227,9 @@ def command_dif(args):
             functions_c[0] += arg + ' '
 
         functions_c[0] += " {"
+
+def compile_and_run(file_path):
+    
 
 def error(args):
     print(args)
@@ -261,4 +265,6 @@ process_text(text)
 
 for i in range(len(functions_c) - 1):
     write_to_file("source/test.c", functions_c[i + 1] + "\n}")
-write_to_file("source/test.c", functions_c[0] + "\n}")
+write_to_file("source/output.c", functions_c[0] + "\n}")
+
+compile_and_run("source/output.c")
