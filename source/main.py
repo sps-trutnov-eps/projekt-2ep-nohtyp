@@ -23,6 +23,8 @@ functions_c = ["""#include <stdio.h>
 
 #define str char*
 
+#define bool int
+
 #define true 1
 #define false 0
 
@@ -71,65 +73,61 @@ def read_a_file(file_path):
 def check_brakets(args):
     global braket_count
 
-    loop_count = 0
-
-    if all(args[-1][0] == c == "$" for c in args[-1]) and braket_count != len(args[-1]):
-        loop_count = braket_count - len(args[-1])
+    if all(args[-1][0] == c == "$" for c in args[-1]) and braket_count <= len(args[-1]):
+        functions_c[0] += "\n}" * (braket_count - len(args[-1]) + 1)
+        braket_count -= braket_count - len(args[-1]) + 1
 
     if all(args[-1][0] == c == "$" for c in args[-1]) and braket_count == len(args[-1]):
         return args[:-1]
 
-    elif (not all(args[-1][0] == c for c in args[-1]) and braket_count > 0):
-        loop_count = braket_count
-
-    if loop_count > 0:
-        for i in range(loop_count):
-            functions_c[0] += "\n}"
-            braket_count -= 1
-
     return args
 
 def command_let(args): # define variable
-    args = check_brakets(args)
-
-    input_types = {
-		"str": "%s",
-		"int": "%d"
-	}
+    better_args = args.copy()
+    if all(args[-1][0] == c == "$" for c in args[-1]):
+        better_args = args[:-1].copy()
 
     for command in let_available_commands:
-        if args[-3].strip("()") == command and command != "input":
-            if args[-2] == "<-":
-                value = args[:-3]
+        if better_args[-3].strip("()") == command and command != "input":
+            if better_args[-2] == "<-":
+                value = better_args[:-3]
                 functions_c[0] += "\n"
-                functions_c[0] += (args[-3].replace("(", "").replace(")", "") + " " + args[-1] + "=" + "".join(value) + ";")
+                functions_c[0] += (better_args[-3].replace("(", "").replace(")", "") + " " + better_args[-1] + "=" + "".join(value) + ";")
 
         elif command == "input":
-            if args[-2] == "<-":
-                input_type = input_types[args[-3].strip("()")]
-                value = args[:-3]
+            if better_args[-2] == "<-":
+                input_type = input_types[better_args[-3].strip("()")]
+                value = better_args[:-3]
 
                 functions_c[0] += "\n"
                 functions_c[0] += "printf(value);\n"
-                functions_c[0] += "scanf(" + input_type + args[-1].strip("()") + ");\n"
+                functions_c[0] += "scanf(" + input_type + better_args[-1].strip("()") + ");\n"
 
-def command_run(args): # run functions
     args = check_brakets(args)
 
+def command_run(args): # run functions
+    better_args = args.copy()
+    if all(args[-1][0] == c == "$" for c in args[-1]):
+        better_args = args[:-1].copy()
+
     for command in run_available_commands:
-        if args[-1].strip("()") == command:
-            args_2 = args
-            args_2.remove(args[-1])
+        if better_args[-1].strip("()") == command:
+            better_args_2 = better_args
+            better_args_2.remove(better_args[-1])
 
             functions_c[0] += "\n"
-            functions_c[0] += command + "(" + ",".join(args_2) + ");"
+            functions_c[0] += command + "(" + ",".join(better_args_2) + ");"
+
+    args = check_brakets(args)
 
     # runs a function, function name is last argument
 
 def command_dif(args):
     global braket_count
 
-    args = check_brakets(args)
+    better_args = args.copy()
+    if all(args[-1][0] == c == "$" for c in args[-1]):
+        better_args = args[:-1].copy()
 
     compare = {
         "<-->": "==",
@@ -142,89 +140,93 @@ def command_dif(args):
         "OR":   "||"
     }
 
-    if args[-2].strip("()") != "for":
+    if better_args[-2].strip("()") != "for":
 
-        symbol = compare[args[1].strip("()")]
+        symbol = compare[better_args[1].strip("()")]
         logic_operator = ""
 
-        if len(args) > 5:
-            logic_operator = compare[args[3]]
+        if len(better_args) > 5:
+            logic_operator = compare[better_args[3]]
 
-    if args[-2].strip("()") == "if":
-        args_if = args[:-1]
-        args_if.remove(args_if[-1])
+    if better_args[-2].strip("()") == "if":
+        better_args_if = better_args[:-1]
+        better_args_if.remove(better_args_if[-1])
         multi_if = False
 
         functions_c[0] += "\n"
         functions_c[0] += "if "
 
-        while len(args_if) > 0:
-            if len(args_if) <= 3:
+        while len(better_args_if) > 0:
+            if len(better_args_if) <= 3:
                 if multi_if == False:
-                    functions_c[0] += "(" + args_if[0] + " " + symbol + " " + args_if[2] + ") {"
-                    args_if = []
+                    functions_c[0] += "(" + better_args_if[0] + " " + symbol + " " + better_args_if[2] + ") {"
+                    better_args_if = []
 
                 elif multi_if:
-                    functions_c[0] += "(" + args_if[0] + " " + symbol + " " + args_if[2] + ")) {"
-                    args_if = []
+                    functions_c[0] += "(" + better_args_if[0] + " " + symbol + " " + better_args_if[2] + ")) {"
+                    better_args_if = []
                     multi_if = False
 
-            elif len(args_if) >= 4:
-                functions_c[0] += "((" + args_if[0] + " " + symbol + " " + args_if[2] + ") " + logic_operator + " "
+            elif len(better_args_if) >= 4:
+                functions_c[0] += "((" + better_args_if[0] + " " + symbol + " " + better_args_if[2] + ") " + logic_operator + " "
 
-                args_if.remove(args_if[0]) # 1st arg
-                args_if.remove(args_if[0]) # symbol
-                args_if.remove(args_if[0]) # 2nd arg
-                args_if.remove(args_if[0]) # logic operator
+                better_args_if.remove(better_args_if[0]) # 1st arg
+                better_args_if.remove(better_args_if[0]) # symbol
+                better_args_if.remove(better_args_if[0]) # 2nd arg
+                better_args_if.remove(better_args_if[0]) # logic operator
 
                 multi_if = True
-        
+
         braket_count += 1
 
-    if args[-2].strip("()") == "while":
-        args_if = args[:-1]
-        args_if.remove(args_if[-1])
+    if better_args[-2].strip("()") == "while":
+        better_args_if = better_args[:-1]
+        better_args_if.remove(better_args_if[-1])
         multi_while = False
 
         functions_c[0] += "\n"
         functions_c[0] += "while "
 
-        while len(args_if) > 0:
-            if len(args_if) <= 3:
+        while len(better_args_if) > 0:
+            if len(better_args_if) <= 3:
                 if multi_while == False:
-                    functions_c[0] += "(" + args_if[0] + " " + symbol + " " + args_if[2] + ") {"
-                    args_if = []
+                    functions_c[0] += "(" + better_args_if[0] + " " + symbol + " " + better_args_if[2] + ") {"
+                    better_args_if = []
 
                 elif multi_while:
-                    functions_c[0] += "(" + args_if[0] + " " + symbol + " " + args_if[2] + ")) {"
-                    args_if = []
+                    functions_c[0] += "(" + better_args_if[0] + " " + symbol + " " + better_args_if[2] + ")) {"
+                    better_args_if = []
                     multi_while = False
 
-            elif len(args_if) >= 4:
-                functions_c[0] += "((" + args_if[0] + " " + symbol + " " + args_if[2] + ") " + logic_operator + " "
+            elif len(better_args_if) >= 4:
+                functions_c[0] += "((" + better_args_if[0] + " " + symbol + " " + better_args_if[2] + ") " + logic_operator + " "
 
-                args_if.remove(args_if[0]) # 1st arg
-                args_if.remove(args_if[0]) # symbol
-                args_if.remove(args_if[0]) # 2nd arg
-                args_if.remove(args_if[0]) # logic operator
+                better_args_if.remove(better_args_if[0]) # 1st arg
+                better_args_if.remove(better_args_if[0]) # symbol
+                better_args_if.remove(better_args_if[0]) # 2nd arg
+                better_args_if.remove(better_args_if[0]) # logic operator
 
                 multi_while = True
-        
+
         braket_count += 1
 
-    elif args[-2].strip("()") == "for":
+    elif better_args[-2].strip("()") == "for":
         functions_c[0] += "\n"
         functions_c[0] += "for "
 
-        c_args = ""
+        c_better_args = ""
 
-        for arg in args[:-2]:
+        for arg in better_args[:-2]:
             if arg in compare:
                 arg = compare[arg]
 
             functions_c[0] += arg + ' '
 
         functions_c[0] += " {"
+
+        braket_count += 1
+
+    args = check_brakets(args)
 
 def compile_and_run(c_file_path, output_name):
     folder_with_c = os.path.dirname(os.path.abspath(c_file_path))
@@ -298,6 +300,6 @@ process_text(text)
 
 for i in range(len(functions_c) - 1):
     write_to_file("source/text.c", functions_c[i + 1] + "\n}")
-write_to_file("source/text.c", functions_c[0] + "\n}\n}")
+write_to_file("source/text.c", functions_c[0] + ("\n}" * (braket_count + 1)))
 
-compile_and_run("source/text.c", "test")
+#compile_and_run("source/text.c", "test")

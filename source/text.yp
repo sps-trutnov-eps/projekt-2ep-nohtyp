@@ -5,10 +5,14 @@
 #dif cislo <--> 16 (if) :
 #run "smrdis" (print) $
 
+#let 0 (int) <- kamen
+#let 1 (int) <- nuzky
+#let 2 (int) <- papir
+
 #run "konec if" (print)
 #let "Pepa" (str) <- muj_str
 
-#dif muj_str <->> "Pepa" AND cislo <<-> 17 (if) :
+#dif 12 <--> kamen AND cislo <<-> 17 (if) :
 #run "babicka" (print) $
 
 #dif (int i = 0; i -->> 2; i++) (for) :
@@ -16,6 +20,4 @@
 
 #dif (cislo <<-- 14) (while) :
 
-#run "Jak se jmenujes? " (input);
-
-#run (exit)
+#run "Jak se jmenujes?" (print) $

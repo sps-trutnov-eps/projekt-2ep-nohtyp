@@ -2,6 +2,8 @@
 
 #define str char*
 
+#define bool int
+
 #define true 1
 #define false 0
 
@@ -24,14 +26,18 @@ print(cislo);
 if (cislo == 16) {
 print("smrdis");
 }
+int kamen=0;
+int nuzky=1;
+int papir=2;
 print("konec,if");
 str muj_str="Pepa";
-if ((muj_str <= "Pepa") && (cislo <= 17)) {
+if ((12 == kamen) && (cislo == 17)) {
 print("babicka");
+}
 for (int i = 0; i < 2; i++)  {
 print("Heheheha");
+}
 while ((cislo > 14)) {
-}
-}
+print("Jak,se,jmenujes?");
 }
 }
