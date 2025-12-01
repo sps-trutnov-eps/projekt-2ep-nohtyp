@@ -20,4 +20,5 @@
 
 #dif (cislo <<-- 14) (while) :
 
-#run "Jak se jmenujes?" (print) $
+#let "Jak se jmenujes?" (input) <- vstup
+#run cislo -- (update) $

@@ -17,6 +17,13 @@
 
 void print_int(int x) { printf("%d", x); }
 void print_str(char *x) { printf("%s", x); }
+               
+str input(str s, str buffer) {
+    print(s);
+
+    fgets(buffer, sizeof(buffer), stdin);
+    return buffer;
+}
 
 int main() {
 
@@ -38,6 +45,8 @@ for (int i = 0; i < 2; i++)  {
 print("Heheheha");
 }
 while ((cislo > 14)) {
-print("Jak se jmenujes?");
+char buffer[1024];
+str vstup = input("Jak se jmenujes?", buffer);
+cislo--;
 }
 }
