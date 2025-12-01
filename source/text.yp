@@ -19,5 +19,7 @@
 #run "Heheheha" (print) $
 
 #dif (cislo <<-- 14) (while) :
+#run "BooBoo" (print) 
+#run cislo -- (update) 
 
 #run "Jak se jmenujes?" (print) $
