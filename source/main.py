@@ -116,7 +116,7 @@ def command_run(args): # run functions
             better_args_2.remove(better_args[-1])
 
             functions_c[0] += "\n"
-            functions_c[0] += command + "(" + ",".join(better_args_2) + ");"
+            functions_c[0] += command + "(" + " ".join(better_args_2) + ");"
 
     args = check_brakets(args)
 
