@@ -1,6 +1,0 @@
-#let 0 (int) <- kamen
-#let 1 (int) <- nuzky
-#let 2 (int) <- papir
-
-#let "Volba hráče 1: " (input) <- hrac_1
-#let "Volba hráče 2: " (input) <- hrac_2

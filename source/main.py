@@ -38,21 +38,13 @@ functions_c = ["""#include <stdio.h>
 
 void print_int(int x) { printf("%d", x); }
 void print_str(char *x) { printf("%s", x); }
-               
-str input(str s) {
-    print(s);
-
-    str buffer[1024];
-    fgets(buffer, sizeof(buffer), stdin);
-    return buffer;
-}
 
 int main() {
 """]
 
 global run_available_commands
 run_available_commands = [
-    "print", "input", "update"
+    "print", "input"
 ]
 
 global let_available_commands
@@ -96,31 +88,37 @@ def command_let(args): # define variable
         better_args = args[:-1].copy()
 
     for command in let_available_commands:
-        if better_args[-3].strip("()") == command:
+        if better_args[-3].strip("()") == command and command != "input":
             if better_args[-2] == "<-":
                 value = better_args[:-3]
                 functions_c[0] += "\n"
                 functions_c[0] += (better_args[-3].replace("(", "").replace(")", "") + " " + better_args[-1] + "=" + "".join(value) + ";")
 
+        elif command == "input":
+            if better_args[-2] == "<-":
+                input_type = input_types[better_args[-3].strip("()")]
+                value = better_args[:-3]
+
+                functions_c[0] += "\n"
+                functions_c[0] += "printf(value);\n"
+                functions_c[0] += "scanf(" + input_type + better_args[-1].strip("()") + ");\n"
+
     args = check_brakets(args)
 
 def command_run(args): # run functions
-    args = check_brakets(args)
+    better_args = args.copy()
+    if all(args[-1][0] == c == "$" for c in args[-1]):
+        better_args = args[:-1].copy()
 
     for command in run_available_commands:
-        if args[-1].strip("()") == command and args[-1].strip("()") != "update":
-            args_2 = args
-            args_2.remove(args[-1])
+        if better_args[-1].strip("()") == command:
+            better_args_2 = better_args
+            better_args_2.remove(better_args[-1])
 
             functions_c[0] += "\n"
-            functions_c[0] += command + "(" + ",".join(args_2) + ");"
+            functions_c[0] += command + "(" + " ".join(better_args_2) + ");"
 
-        elif args[-1].strip("()") == "update":
-            args_2 = args
-            args_2.remove(args[-1])
-
-            functions_c[0] += "\n"
-            functions_c[0] += "".join(args_2) + ";"
+    args = check_brakets(args)
 
     # runs a function, function name is last argument
 
