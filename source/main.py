@@ -253,7 +253,7 @@ def compile_and_run(c_file_path, output_name):
     exe_path = os.path.join(folder_with_c, output_name)
 
     #compile
-    compile_cmd = ["gcc", file_name, "-o", output_name]
+    compile_cmd = ["gcc", file_name, "-o", exe_path]
 
     compile_result = subprocess.run(compile_cmd, capture_output=True, text=True, cwd=folder_with_c)
 
@@ -269,20 +269,14 @@ def compile_and_run(c_file_path, output_name):
         }
 
     #run
-    run_result = subprocess.run(
-        [exe_path],
-        capture_output=True,
-        text=True
+    p = subprocess.Popen(
+        exe_path,
+        stdin=sys.stdin,
+        stdout=sys.stdout,
+        stderr=sys.stderr
     )
 
-    return {
-        "compile_success": True,
-        "compile_stdout": compile_result.stdout,
-        "compile_stderr": compile_result.stderr,
-        "run_returncode": run_result.returncode,
-        "run_stdout": run_result.stdout,
-        "run_stderr": run_result.stderr
-    }
+    p.wait()
 
 def error(args):
     print(args)
@@ -320,4 +314,4 @@ for i in range(len(functions_c) - 1):
     write_to_file("source/text.c", functions_c[i + 1] + "\n}")
 write_to_file("source/text.c", functions_c[0] + ("\n}" * (braket_count + 1)))
 
-compile_and_run("source/text.c", "test")
+print(compile_and_run("source/text.c", "test"))

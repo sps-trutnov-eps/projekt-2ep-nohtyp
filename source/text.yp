@@ -1,9 +1,9 @@
-#run "ahoj" (print)
+#run "ahoj\n" (print)
 #let 16 (int) <- cislo
 #run cislo (print)
 
 #dif cislo <--> 16 (if) :
-#run "smrdis" (print) $
+#run "smrdis\n" (print) $
 
 #let 0 (int) <- kamen
 #let 1 (int) <- nuzky
@@ -13,10 +13,10 @@
 #let "Pepa" (str) <- muj_str
 
 #dif 12 <--> kamen AND cislo <<-> 17 (if) :
-#run "babicka" (print) $
+#run "babicka\n" (print) $
 
 #dif (int i = 0; i -->> 2; i++) (for) :
-#run "Heheheha" (print) $
+#run "Heheheha\n" (print) $
 
 #dif (cislo <<-- 14) (while) :
 
