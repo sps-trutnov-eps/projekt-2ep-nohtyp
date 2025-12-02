@@ -80,9 +80,9 @@ def read_a_file(file_path):
 def check_brakets(args):
     global braket_count
 
-    if all(args[-1][0] == c == "$" for c in args[-1]) and braket_count <= len(args[-1]):
-        functions_c[0] += "\n}" * (braket_count - len(args[-1]) + 1)
-        braket_count -= braket_count - len(args[-1]) + 1
+    if all(args[-1][0] == c == "$" for c in args[-1]):
+        braket_count -= len(args[-1])
+        functions_c[0] += "\n}" * len(args[-1])
 
     if all(args[-1][0] == c == "$" for c in args[-1]) and braket_count == len(args[-1]):
         return args[:-1]

@@ -40,9 +40,9 @@ print("konec if");
 str muj_str="Pepa";
 if ((12 == kamen) && (cislo == 17)) {
 print("babicka\n");
-}
 for (int i = 0; i < 2; i++)  {
 print("Heheheha\n");
+}
 }
 while ((cislo > 14)) {
 char buffer[1024];

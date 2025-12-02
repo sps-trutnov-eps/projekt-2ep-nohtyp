@@ -13,10 +13,10 @@
 #let "Pepa" (str) <- muj_str
 
 #dif 12 <--> kamen AND cislo <<-> 17 (if) :
-#run "babicka\n" (print) $
+#run "babicka\n" (print)
 
 #dif (int i = 0; i -->> 2; i++) (for) :
-#run "Heheheha\n" (print) $
+#run "Heheheha\n" (print) $$
 
 #dif (cislo <<-- 14) (while) :
 
