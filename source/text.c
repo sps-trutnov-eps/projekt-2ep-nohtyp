@@ -17,36 +17,18 @@
 
 void print_int(int x) { printf("%d", x); }
 void print_str(char *x) { printf("%s", x); }
-               
-str input(str s, str buffer) {
-    print(s);
 
-    fgets(buffer, sizeof(buffer), stdin);
+str input(str s, str buffer, size_t buffer_size) {
+    print(s);
+    fgets(buffer, buffer_size, stdin);
     return buffer;
 }
 
 int main() {
 
 print("ahoj\n");
-int cislo=16;
-print(cislo);
-if (cislo == 16) {
-print("smrdis\n");
-}
-int kamen=0;
-int nuzky=1;
-int papir=2;
-print("konec if");
-str muj_str="Pepa";
-if ((12 == kamen) && (cislo == 17)) {
-print("babicka\n");
-for (int i = 0; i < 2; i++)  {
-print("Heheheha\n");
-}
-}
-while ((cislo > 14)) {
-char buffer[1024];
-str vstup = input("Jak se jmenujes?", buffer);
-cislo--;
+for (int i = 0; i < 10; i++)  {
+print(i);
+print("\n");
 }
 }

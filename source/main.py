@@ -2,6 +2,12 @@ from lark import Lark, Transformer
 import os
 import sys
 import subprocess
+import platform
+
+windows = False
+
+if platform.system() == "Windows":
+    windows = True
 
 grammar = r"""
     start: (command_line | text_line)+
@@ -38,11 +44,41 @@ functions_c = ["""#include <stdio.h>
 
 void print_int(int x) { printf("%d", x); }
 void print_str(char *x) { printf("%s", x); }
-               
+
 str input(str s, str buffer) {
     print(s);
 
     fgets(buffer, sizeof(buffer), stdin);
+    return buffer;
+}
+
+int main() {
+"""]
+
+if windows:
+    functions_c = ["""#include <stdio.h>
+
+#define str char*
+
+#define bool int
+
+#define true 1
+#define false 0
+
+#define True 1
+#define False 0
+
+#define print(x) _Generic((x), \\
+    int: print_int, \\
+    char*: print_str \\
+)(x)
+
+void print_int(int x) { printf("%d", x); }
+void print_str(char *x) { printf("%s", x); }
+
+str input(str s, str buffer, size_t buffer_size) {
+    print(s);
+    fgets(buffer, buffer_size, stdin);
     return buffer;
 }
 
@@ -110,9 +146,15 @@ def command_let(args): # define variable
                 better_args_3 = better_args_2.copy()
                 better_args_3.remove(better_args_3[-1])
 
-                functions_c[0] += "\n"
-                functions_c[0] += "char buffer[1024];\n"
-                functions_c[0] += "str " + better_args_2[-1] + " = input(" + " ".join(better_args_3) + ", buffer);"                
+                if not windows:
+                    functions_c[0] += "\n"
+                    functions_c[0] += "char buffer[1024];\n"
+                    functions_c[0] += "str " + better_args_2[-1] + " = input(" + " ".join(better_args_3) + ", buffer);"
+                
+                else:
+                    functions_c[0] += "\n"
+                    functions_c[0] += "char buffer[1024];\n"
+                    functions_c[0] += "str " + better_args_2[-1] + " = input(" + " ".join(better_args_3) + ", buffer, sizeof(buffer));"
 
     args = check_brakets(args)
 
@@ -254,6 +296,9 @@ def compile_and_run(c_file_path, output_name):
 
     #compile
     compile_cmd = ["gcc", file_name, "-o", exe_path]
+
+    if windows:
+        compile_cmd = ["gcc", "-g", file_name, "-o", exe_path]
 
     compile_result = subprocess.run(compile_cmd, capture_output=True, text=True, cwd=folder_with_c)
 
