@@ -25,7 +25,14 @@ grammar = r"""
 
 # global variables
 global functions_c
-functions_c = ["""#include <stdio.h>
+global user_functions_c
+
+functions_c = ["""
+int main() {
+"""]
+
+user_functions_c = ["""
+#include <stdio.h>
 
 #define str char*
 
@@ -51,8 +58,6 @@ str input(str s, str buffer) {
     fgets(buffer, sizeof(buffer), stdin);
     return buffer;
 }
-
-int main() {
 """]
 
 if windows:
@@ -155,6 +160,36 @@ def command_let(args): # define variable
                     functions_c[0] += "\n"
                     functions_c[0] += "char buffer[1024];\n"
                     functions_c[0] += "str " + better_args_2[-1] + " = input(" + " ".join(better_args_3) + ", buffer, sizeof(buffer));"
+
+        if better_args[-4][0] == 'f' and better_args[-1] == ":": #nejaka funkce
+            better_args_2 = better_args.copy()
+
+            better_args_2.remove(better_args_2[-1]) # :
+            better_args_2.remove(better_args_2[-2]) # <-
+
+            better_args_2[-2] = better_args_2[-2].replace("(", "").replace(")", "").replace("f", "")
+
+            function_types = {
+                "str": "char *",
+                "int": "int",
+                "-": "void",
+                "bool": "bool"
+            }
+
+            user_functions_c[0] += "\n"
+            user_functions_c[0] += function_types[better_args_2[-2]] + " " + better_args_2[-1] + "("
+
+            input_variables = better_args_2.copy()
+            input_variables.remove(input_variables[-1])
+            input_variables.remove(input_variables[-1])
+
+            length_input_variables = len(input_variables)
+
+            while length_input_variables <= 0:
+                user_functions_c[0] = input_variables[length_input_variables]
+                length_input_variables -= 1
+
+            run_available_commands.append(better_args_2[-1])
 
     args = check_brakets(args)
 
@@ -351,12 +386,18 @@ def process_text(text):
     processor = CommandProcessor()
     processor.transform(tree)
 
-text = read_a_file("source/text.yp")
+input_file_path = input("Cesta k .yp souboru: ")
+text = read_a_file(input_file_path)
 
 process_text(text)
+
+for i in range(len(user_functions_c) -1):
+    write_to_file("source/text.c", user_functions_c[i + 1] + "\n")
+write_to_file("source/text.c", user_functions_c[0])
 
 for i in range(len(functions_c) - 1):
     write_to_file("source/text.c", functions_c[i + 1] + "\n}")
 write_to_file("source/text.c", functions_c[0] + ("\n}" * (braket_count + 1)))
 
-print(compile_and_run("source/text.c", "test"))
+output_file_name = input("Název výstupního souboru: ")
+print(compile_and_run("source/text.c", output_file_name))

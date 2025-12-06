@@ -3,7 +3,7 @@
 #run cislo (print)
 
 #dif cislo <--> 16 (if) :
-#run "smrdis\n" (print) $
+#run "\nsmrdis\n" (print) $
 
 #let 0 (int) <- kamen
 #let 1 (int) <- nuzky
@@ -21,4 +21,10 @@
 #dif (cislo <<-- 14) (while) :
 
 #let "Jak se jmenujes?" (input) <- vstup
+#run vstup (print)
 #run cislo -- (update) $
+
+#let in f(str) <- greet :
+#run "ahoj, "+in (print) $
+
+#run vstup (greet)
