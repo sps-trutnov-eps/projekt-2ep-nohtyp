@@ -24,7 +24,10 @@
 #run vstup (print)
 #run cislo -- (update) $
 
-#let in f(str) <- greet :
-#run "ahoj, "+in (print) $
+#let in (str) f(void) <- greet :
+#run "Hello, " (print)
+#run in (print)
+#run fDONE
 
+#let "Jak se jmenujes?" (input) <- vstup
 #run vstup (greet)

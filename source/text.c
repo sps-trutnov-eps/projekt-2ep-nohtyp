@@ -1,3 +1,34 @@
+#include <stdio.h>
+
+#define str char*
+
+#define bool int
+
+#define true 1
+#define false 0
+
+#define True 1
+#define False 0
+
+#define print(x) _Generic((x), \
+    int: print_int, \
+    char*: print_str \
+)(x)
+
+void print_int(int x) { printf("%d", x); }
+void print_str(char *x) { printf("%s", x); }
+
+str input(str s, str buffer) {
+    print(s);
+    fgets(buffer, sizeof(buffer), stdin);
+    return buffer;
+}
+void greet(str in ) {
+print("Hello, ");
+print(in);
+}
+
+
 
 int main() {
 
@@ -24,6 +55,7 @@ str vstup = input("Jak se jmenujes?", buffer);
 print(vstup);
 cislo--;
 }
-print("ahoj, "+in);
-}
+char buffer[1024];
+str vstup = input("Jak se jmenujes?", buffer);
 greet(vstup);
+}
