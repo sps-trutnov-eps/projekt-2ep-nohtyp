@@ -1,0 +1,41 @@
+#let in_1 (str) f(void) <- win :
+#run "Vyhrál: " (print)
+#run in_1 (print)
+#run fDONE
+
+#run "Možnosti: kámen, nůžky, papír" (print)
+#run " " (print)
+
+#let "Volba hráče 1: " (input) <- hrac_1
+#let "Volba hráče 2: " (input) <- hrac_2
+
+
+#dif hrac_1 <--> "kámen" AND hrac_2 <--> "nůžky" (if) :
+#run "Vyhrál: (print)"
+#run "Hráč 1" (print) $
+
+#dif hrac_1 <--> "nůžky" AND hrac_2 <--> "papír" (if) :
+#run "Vyhrál: (print)"
+#run "Hráč 1" (print) $
+
+#dif hrac_2 <--> "kámen" AND hrac_1 <--> "papír" (if) :
+#run "Vyhrál: (print)"
+#run "Hráč 1" (print) $
+
+
+
+#dif hrac_2 <--> "kámen" AND hrac_1 <--> "nůžky" (if) :
+#run "Vyhrál: (print)"
+#run "Hráč 2" (print) $
+
+#dif hrac_2 <--> "nůžky" AND hrac_1 <--> "papír" (if) :
+#run "Vyhrál: (print)"
+#run "Hráč 2" (print) $
+
+#dif hrac_1 <--> "kámen" AND hrac_2 <--> "papír" (if) :
+#run "Vyhrál: (print)"
+#run "Hráč 2" (print) $
+
+#dif hrac_2 <--> hrac_1 (if) :
+#run "Vyhrál: (print)"
+#run "Nikdo, je remíza" (print) $

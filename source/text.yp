@@ -31,3 +31,13 @@
 
 #let "Jak se jmenujes?" (input) <- vstup
 #run vstup (greet)
+
+#let in (str) on, (str) f(void) <- greet_2 :
+#run on (print)
+#run in (print)
+#run fDONE
+
+#let "Pozdrav: " (input) <- vstup_1
+#let "Jak se jmenujes?" (input) <- vstup_2
+
+#run vstup_1, vstup_2 (greet_2)

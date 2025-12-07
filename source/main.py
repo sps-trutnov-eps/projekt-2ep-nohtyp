@@ -23,13 +23,16 @@ grammar = r"""
     %ignore WS
 """
 
-# global variables
 global functions_c
 global functions
 global function_pointer
+global buffer_count
+global funkce
+funkce = False
 
 functions = 0
 function_pointer = 0
+buffer_count = 0
 
 functions_c = ["""
 int main() {
@@ -42,6 +45,7 @@ int main() {
     
 if not windows:
     functions_c.append("""#include <stdio.h>
+#include <string.h>
 
 #define str char*
 
@@ -64,12 +68,14 @@ void print_str(char *x) { printf("%s", x); }
 str input(str s, str buffer) {
     print(s);
     fgets(buffer, sizeof(buffer), stdin);
+    buffer[strcspn(buffer, "\\n")] = 0;
     return buffer;
 }
 """)
 
 if windows:
     functions_c.append("""#include <stdio.h>
+#include <string.h>
 
 #define str char*
 
@@ -92,6 +98,7 @@ void print_str(char *x) { printf("%s", x); }
 str input(str s, str buffer, size_t buffer_size) {
     print(s);
     fgets(buffer, buffer_size, stdin);
+    buffer[strcspn(buffer, "\\n")] = 0;
     return buffer;
 }
 """)
@@ -114,6 +121,16 @@ logical_operators = [
     "and", "or"
 ]
 
+def generate_comparison(arg1, symbol, arg2):
+    if (arg1.startswith('"') or arg2.startswith('"') or 
+        arg1.endswith('_str') or arg1.startswith('hrac_') or 
+        arg1.startswith('vstup') or arg2.startswith('vstup')):
+        if symbol == "==":
+            return f"(strcmp({arg1}, {arg2}) == 0)"
+        elif symbol == "!=":
+            return f"(strcmp({arg1}, {arg2}) != 0)"
+    return f"({arg1} {symbol} {arg2})"
+
 def read_a_file(file_path):
     with open(file_path, "r") as file:
         read_file = file.read()
@@ -131,9 +148,11 @@ def check_brakets(args):
 
     return args
 
-def command_let(args): # define variable
+def command_let(args):
     global functions
     global function_pointer
+    global buffer_count
+    global funkce
 
     better_args = args.copy()
     if all(args[-1][0] == c == "$" for c in args[-1]):
@@ -155,22 +174,36 @@ def command_let(args): # define variable
                 better_args_3 = better_args_2.copy()
                 better_args_3.remove(better_args_3[-1])
 
-                if not windows:
-                    functions_c[function_pointer] += "\n"
-                    functions_c[function_pointer] += "char buffer[1024];\n"
-                    functions_c[function_pointer] += "str " + better_args_2[-1] + " = input(" + " ".join(better_args_3) + ", buffer);"
-                
-                else:
-                    functions_c[function_pointer] += "\n"
-                    functions_c[function_pointer] += "char buffer[1024];\n"
-                    functions_c[function_pointer] += "str " + better_args_2[-1] + " = input(" + " ".join(better_args_3) + ", buffer, sizeof(buffer));"
+                buffer_count += 1
+                if funkce == True:
+                    if not windows:
+                        functions_c[function_pointer] += "\n"
+                        functions_c[function_pointer] += f"char buffer{buffer_count}[1024];\n"
+                        functions_c[function_pointer] += "str " + better_args_2[-1] + " = input(" + " ".join(better_args_3) + f", buffer{buffer_count});"
+                    
+                    else:
+                        functions_c[function_pointer] += "\n"
+                        functions_c[function_pointer] += f"char buffer{buffer_count}[1024];\n"
+                        functions_c[function_pointer] += "str " + better_args_2[-1] + " = input(" + " ".join(better_args_3) + f", buffer{buffer_count}, sizeof(buffer{buffer_count}));"
 
-    if better_args[-4][0] == 'f' and better_args[-1] == ":": #nejaka funkce
+                else:
+                    if not windows:
+                        functions_c[function_pointer] += "\n"
+                        functions_c[function_pointer] += f"char buffer{buffer_count}[1024];\n"
+                        functions_c[function_pointer] += "str " + better_args_2[-1] + " = input(" + " ".join(better_args_3) + f", buffer{buffer_count});"
+                    
+                    else:
+                        functions_c[function_pointer] += "\n"
+                        functions_c[function_pointer] += f"char buffer{buffer_count}[1024];\n"
+                        functions_c[function_pointer] += "str " + better_args_2[-1] + " = input(" + " ".join(better_args_3) + f", buffer{buffer_count}, sizeof(buffer{buffer_count}));"
+
+    if len(better_args) >= 4 and better_args[-4][0] == 'f' and better_args[-1] == ":":
         function_pointer = functions + 1
+
         better_args_2 = better_args.copy()
 
-        better_args_2.remove(better_args_2[-1]) # :
-        better_args_2.remove(better_args_2[-2]) # <-
+        better_args_2.remove(better_args_2[-1])
+        better_args_2.remove(better_args_2[-2])
 
         for i in range(len(better_args_2)):
             better_args_2[i] = better_args_2[i].replace("(", "").replace(")", "")
@@ -185,21 +218,20 @@ def command_let(args): # define variable
 
         length_input_variables = -(len(input_variables))
 
-        print(input_variables)
-
         while length_input_variables < 0:
             functions_c[functions + 1] += input_variables[length_input_variables + 1] + " "
-            print(input_variables[length_input_variables])
             length_input_variables += 1
         functions_c[functions + 1] += ") {"
 
         run_available_commands.append(better_args_2[-1])
         functions += 1
+        funkce = True
 
     args = check_brakets(args)
 
-def command_run(args): # run functions
+def command_run(args):
     global function_pointer
+    global funkce
 
     better_args = args.copy()
     if all(args[-1][0] == c == "$" for c in args[-1]):
@@ -223,14 +255,14 @@ def command_run(args): # run functions
         elif better_args[-1].strip("()") == command and better_args[-1].strip("()") == "fDONE":
             functions_c[functions] += "\n}"
             function_pointer = 0
+            funkce = False
 
     args = check_brakets(args)
-
-    # runs a function, function name is last argument
 
 def command_dif(args):
     global braket_count
     global function_pointer
+    global funkce
 
     better_args = args.copy()
     if all(args[-1][0] == c == "$" for c in args[-1]):
@@ -264,25 +296,47 @@ def command_dif(args):
         functions_c[function_pointer] += "if "
 
         while len(better_args_if) > 0:
-            if len(better_args_if) <= 3:
-                if multi_if == False:
-                    functions_c[function_pointer] += "(" + better_args_if[0] + " " + symbol + " " + better_args_if[2] + ") {"
-                    better_args_if = []
+            if funkce:
+                if len(better_args_if) <= 3:
+                    if multi_if == False:
+                        functions_c[function_pointer] += generate_comparison(better_args_if[0], symbol, better_args_if[2]) + " {"
+                        better_args_if = []
 
-                elif multi_if:
-                    functions_c[function_pointer] += "(" + better_args_if[0] + " " + symbol + " " + better_args_if[2] + ")) {"
-                    better_args_if = []
-                    multi_if = False
+                    elif multi_if:
+                        functions_c[function_pointer] += generate_comparison(better_args_if[0], symbol, better_args_if[2]) + ") {"
+                        better_args_if = []
+                        multi_if = False
 
-            elif len(better_args_if) >= 4:
-                functions_c[function_pointer] += "((" + better_args_if[0] + " " + symbol + " " + better_args_if[2] + ") " + logic_operator + " "
+                elif len(better_args_if) >= 4:
+                    functions_c[function_pointer] += "(" + generate_comparison(better_args_if[0], symbol, better_args_if[2]) + " " + logic_operator + " "
 
-                better_args_if.remove(better_args_if[0]) # 1st arg
-                better_args_if.remove(better_args_if[0]) # symbol
-                better_args_if.remove(better_args_if[0]) # 2nd arg
-                better_args_if.remove(better_args_if[0]) # logic operator
+                    better_args_if.remove(better_args_if[0])
+                    better_args_if.remove(better_args_if[0])
+                    better_args_if.remove(better_args_if[0])
+                    better_args_if.remove(better_args_if[0])
 
-                multi_if = True
+                    multi_if = True
+
+            if funkce == False:
+                if len(better_args_if) <= 3:
+                    if multi_if == False:
+                        functions_c[0] += generate_comparison(better_args_if[0], symbol, better_args_if[2]) + " {"
+                        better_args_if = []
+
+                    elif multi_if:
+                        functions_c[0] += generate_comparison(better_args_if[0], symbol, better_args_if[2]) + ") {"
+                        better_args_if = []
+                        multi_if = False
+
+                elif len(better_args_if) >= 4:
+                    functions_c[0] += "(" + generate_comparison(better_args_if[0], symbol, better_args_if[2]) + " " + logic_operator + " "
+
+                    better_args_if.remove(better_args_if[0])
+                    better_args_if.remove(better_args_if[0])
+                    better_args_if.remove(better_args_if[0])
+                    better_args_if.remove(better_args_if[0])
+
+                    multi_if = True
 
         braket_count += 1
 
@@ -295,25 +349,47 @@ def command_dif(args):
         functions_c[function_pointer] += "while "
 
         while len(better_args_if) > 0:
-            if len(better_args_if) <= 3:
-                if multi_while == False:
-                    functions_c[function_pointer] += "(" + better_args_if[0] + " " + symbol + " " + better_args_if[2] + ") {"
-                    better_args_if = []
+            if funkce:
+                if len(better_args_if) <= 3:
+                    if multi_while == False:
+                        functions_c[function_pointer] += generate_comparison(better_args_if[0], symbol, better_args_if[2]) + " {"
+                        better_args_if = []
 
-                elif multi_while:
-                    functions_c[function_pointer] += "(" + better_args_if[0] + " " + symbol + " " + better_args_if[2] + ")) {"
-                    better_args_if = []
-                    multi_while = False
+                    elif multi_while:
+                        functions_c[function_pointer] += generate_comparison(better_args_if[0], symbol, better_args_if[2]) + ") {"
+                        better_args_if = []
+                        multi_while = False
 
-            elif len(better_args_if) >= 4:
-                functions_c[function_pointer] += "((" + better_args_if[0] + " " + symbol + " " + better_args_if[2] + ") " + logic_operator + " "
+                elif len(better_args_if) >= 4:
+                    functions_c[function_pointer] += "(" + generate_comparison(better_args_if[0], symbol, better_args_if[2]) + " " + logic_operator + " "
 
-                better_args_if.remove(better_args_if[0]) # 1st arg
-                better_args_if.remove(better_args_if[0]) # symbol
-                better_args_if.remove(better_args_if[0]) # 2nd arg
-                better_args_if.remove(better_args_if[0]) # logic operator
+                    better_args_if.remove(better_args_if[0])
+                    better_args_if.remove(better_args_if[0])
+                    better_args_if.remove(better_args_if[0])
+                    better_args_if.remove(better_args_if[0])
 
-                multi_while = True
+                    multi_while = True
+
+            if funkce == False:
+                if len(better_args_if) <= 3:
+                    if multi_while == False:
+                        functions_c[0] += generate_comparison(better_args_if[0], symbol, better_args_if[2]) + " {"
+                        better_args_if = []
+
+                    elif multi_while:
+                        functions_c[0] += generate_comparison(better_args_if[0], symbol, better_args_if[2]) + ") {"
+                        better_args_if = []
+                        multi_while = False
+
+                elif len(better_args_if) >= 4:
+                    functions_c[0] += "(" + generate_comparison(better_args_if[0], symbol, better_args_if[2]) + " " + logic_operator + " "
+
+                    better_args_if.remove(better_args_if[0])
+                    better_args_if.remove(better_args_if[0])
+                    better_args_if.remove(better_args_if[0])
+                    better_args_if.remove(better_args_if[0])
+
+                    multi_while = True
 
         braket_count += 1
 
@@ -327,9 +403,17 @@ def command_dif(args):
             if arg in compare:
                 arg = compare[arg]
 
-            functions_c[function_pointer] += arg + ' '
+            if funkce:
+                functions_c[function_pointer] += arg + ' '
 
-        functions_c[function_pointer] += " {"
+            if funkce == False:
+                functions_c[0] += arg + ' '
+
+        if funkce:
+            functions_c[function_pointer] += " {"
+
+        if funkce == False:
+            functions_c[0] += " {"
 
         braket_count += 1
 
@@ -341,7 +425,6 @@ def compile_and_run(c_file_path, output_name):
 
     exe_path = os.path.join(folder_with_c, output_name)
 
-    #compile
     compile_cmd = ["gcc", file_name, "-o", exe_path]
 
     if windows:
@@ -360,7 +443,6 @@ def compile_and_run(c_file_path, output_name):
             "compile_stderr": compile_result.stderr
         }
 
-    #run
     p = subprocess.Popen(
         exe_path,
         stdin=sys.stdin,

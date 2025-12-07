@@ -1,27 +1,28 @@
-# Název projektu
+# Nohtyp
 
 Programovací jazyk jménem Nohtyp
 
 syntax:
-
-import veci;
-#random (import)
 
 base values;
 
 #let 5 (int) <- hodnota_1
 #let 5 (int) <- hodnota_2
 
-#hodnota_1 <--> hodnota_2 (if)
+#dif hodnota_1 <--> hodnota_2 (if) :
 #run "ahoj" (print) $
+
+#let in (str) f(void) <- greet :
+#run "Hello, " (print)
+#run in (print)
+#run fDONE
 
 ----------------------------------------------
 
 <- = "="
-$ = tab
+$ = ukončení loopu
 # = zacatek radku
 ; = poznamka (vzdy na konci)
-argument (x) = x je funkce
 
 Požadavky:
 

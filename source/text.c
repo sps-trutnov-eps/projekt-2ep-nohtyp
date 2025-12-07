@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 #define str char*
 
@@ -21,41 +22,43 @@ void print_str(char *x) { printf("%s", x); }
 str input(str s, str buffer) {
     print(s);
     fgets(buffer, sizeof(buffer), stdin);
+    buffer[strcspn(buffer, "\n")] = 0;
     return buffer;
 }
-void greet(str in ) {
-print("Hello, ");
-print(in);
+void win(str in_1 ) {
+print("Vyhrál: ");
+print(in_1);
 }
 
 
 
 int main() {
 
-print("ahoj\n");
-int cislo=16;
-print(cislo);
-if (cislo == 16) {
-print("\nsmrdis\n");
+print("Možnosti: kámen, nůžky, papír");
+print(" ");
+char buffer1[1024];
+str hrac_1 = input("Volba hráče 1: ", buffer1);
+char buffer2[1024];
+str hrac_2 = input("Volba hráče 2: ", buffer2);
+if ((strcmp(hrac_1, "kámen") == 0) && (strcmp(hrac_2, "nůžky") == 0)) {
+print("Hráč 1");
 }
-int kamen=0;
-int nuzky=1;
-int papir=2;
-print("konec if");
-str muj_str="Pepa";
-if ((12 == kamen) && (cislo == 17)) {
-print("babicka\n");
-for (int i = 0; i < 2; i++)  {
-print("Heheheha\n");
+if ((strcmp(hrac_1, "nůžky") == 0) && (strcmp(hrac_2, "papír") == 0)) {
+print("Hráč 1");
 }
+if ((strcmp(hrac_2, "kámen") == 0) && (strcmp(hrac_1, "papír") == 0)) {
+print("Hráč 1");
 }
-while ((cislo > 14)) {
-char buffer[1024];
-str vstup = input("Jak se jmenujes?", buffer);
-print(vstup);
-cislo--;
+if ((strcmp(hrac_2, "kámen") == 0) && (strcmp(hrac_1, "nůžky") == 0)) {
+print("Hráč 2");
 }
-char buffer[1024];
-str vstup = input("Jak se jmenujes?", buffer);
-greet(vstup);
+if ((strcmp(hrac_2, "nůžky") == 0) && (strcmp(hrac_1, "papír") == 0)) {
+print("Hráč 2");
+}
+if ((strcmp(hrac_1, "kámen") == 0) && (strcmp(hrac_2, "papír") == 0)) {
+print("Hráč 2");
+}
+if (strcmp(hrac_2, hrac_1) == 0) {
+print("Nikdo, je remíza");
+}
 }
