@@ -1,3 +1,5 @@
+> Žákovský projekt třídy 2.EP, školní rok 2025/26, SPŠ Trutnov. Projekt se už neudržuje.
+
 # Nohtyp
 
 Programovací jazyk jménem Nohtyp
